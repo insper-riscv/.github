@@ -68,7 +68,7 @@ Before the pull request, each changed `.md` goes through these checks.
 
 ## 6. Configuration Files
 
-The reference file is in the `contributing/` folder of the `insper-riscv/.github` repository.
+The reference file is in the `contributing/referencias/markdown/` folder of the `insper-riscv/.github` repository.
 
 | File | Content | How to use |
 | :--- | :--- | :--- |

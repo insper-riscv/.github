@@ -81,11 +81,11 @@ dart test                                     # Tests
 
 ## 8. Configuration Files
 
-The reference file is in the `contributing/` folder of the `insper-riscv/.github` repository.
+The reference file is in the `contributing/referencias/dart/` folder of the `insper-riscv/.github` repository.
 
 | File | Content | How to use |
 | :--- | :--- | :--- |
-| `analysis_options.dart.yaml` | `lints/recommended`, the three strict modes and `page_width: 80` | Copied to the root of the package as `analysis_options.yaml` |
+| `analysis_options.yaml` | `lints/recommended`, the three strict modes and `page_width: 80` | Copied to the root of the package |
 
 ---
 

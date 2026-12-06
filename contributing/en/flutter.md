@@ -47,7 +47,7 @@ docker run --rm -v "$PWD":/workspace ghcr.io/insper-riscv/ci-flutter:latest flut
 
 ## 5. Configuration Files
 
-The reference file is in the `contributing/` folder of the `insper-riscv/.github` repository.
+The reference file is in the `contributing/referencias/flutter/` folder of the `insper-riscv/.github` repository.
 
 | File | Content | How to use |
 | :--- | :--- | :--- |

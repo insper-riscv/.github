@@ -112,7 +112,7 @@ uv run pytest                        # Suíte de testes
 
 ## 7. Arquivos de Configuração
 
-Os arquivos de referência estão na pasta `contributing/` do repositório `insper-riscv/.github`, e cada repositório só acrescenta o que é dele (caminhos e exceções por arquivo).
+Os arquivos de referência estão na pasta `contributing/referencias/python/` do repositório `insper-riscv/.github`, e cada repositório só acrescenta o que é dele (caminhos e exceções por arquivo).
 
 | Arquivo | Ferramenta | Como usar |
 | :--- | :--- | :--- |

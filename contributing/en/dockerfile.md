@@ -63,7 +63,7 @@ This guide defines the mandatory rules for every Dockerfile in the repositories 
 | Rule | Specification | Origin |
 | :--- | :--- | :--- |
 | Build | The image of a changed recipe must build with the command documented on its page | Project |
-| Static analysis | `hadolint` with no warnings, using the organization reference `.hadolint.yaml`, which disables only `DL3008` (pinned versions in `apt-get` packages), because the images follow the newest packages | Hadolint and Project |
+| Static analysis | `hadolint` with no warnings, using the organization reference `.hadolint.yaml` (`contributing/referencias/dockerfile/`), which disables only `DL3008` (pinned versions in `apt-get` packages), because the images follow the newest packages | Hadolint and Project |
 | Suppressions | `# hadolint ignore=` is forbidden; the root cause is fixed | Project |
 
 ```bash

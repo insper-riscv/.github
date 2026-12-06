@@ -112,7 +112,7 @@ uv run pytest                        # Test suite
 
 ## 7. Configuration Files
 
-The reference files are in the `contributing/` folder of the `insper-riscv/.github` repository, and each repository only adds what is its own (paths and per-file exceptions).
+The reference files are in the `contributing/referencias/python/` folder of the `insper-riscv/.github` repository, and each repository only adds what is its own (paths and per-file exceptions).
 
 | File | Tool | How to use |
 | :--- | :--- | :--- |

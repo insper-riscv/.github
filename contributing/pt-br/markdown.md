@@ -68,7 +68,7 @@ Antes do pull request, cada `.md` alterado passa por estas conferências.
 
 ## 6. Arquivos de Configuração
 
-O arquivo de referência está na pasta `contributing/` do repositório `insper-riscv/.github`.
+O arquivo de referência está na pasta `contributing/referencias/markdown/` do repositório `insper-riscv/.github`.
 
 | Arquivo | Conteúdo | Como usar |
 | :--- | :--- | :--- |

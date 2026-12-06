@@ -71,7 +71,7 @@ cargo deny check                           # Licenses and forbidden dependencies
 
 ## 7. Configuration Files
 
-The reference files are in the `contributing/` folder of the `insper-riscv/.github` repository.
+The reference files are in the `contributing/referencias/rust/` folder of the `insper-riscv/.github` repository.
 
 | File | Tool | Content |
 | :--- | :--- | :--- |
