@@ -62,6 +62,7 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 - **O mapa de memória, o boot e como um programa roda na placa:** [`docs/` do TopLevel](https://github.com/insper-riscv/TopLevel/tree/main/docs).
 - **Como escrever um teste e rodá-lo:** [`docs/` do Tools](https://github.com/insper-riscv/Tools/tree/main/docs) e o [README do Tests](https://github.com/insper-riscv/Tests).
 - **Montar uma workstation e o runner do CI:** [Infra](https://github.com/insper-riscv/Infra).
+- **Como contribuir, com as regras por linguagem (Python, VHDL, C, C++, Rust, Bash, Dockerfile, Markdown, Dart e Flutter):** [guias de contribuição](https://github.com/insper-riscv/.github/tree/main/contributing).
 
 ## Outros repositórios da organização
 
