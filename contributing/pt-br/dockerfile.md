@@ -63,7 +63,7 @@ Este guia define as regras obrigatórias para todo Dockerfile dos repositórios 
 | Regra | Especificação | Origem |
 | :--- | :--- | :--- |
 | Construção | A imagem de uma receita alterada precisa construir com o comando documentado na página dela | Projeto |
-| Análise estática | `hadolint` sem avisos, com o `.hadolint.yaml` de referência da organização, que desativa só a `DL3008` (versão fixa nos pacotes do `apt-get`), porque as imagens seguem os pacotes mais novos | Hadolint e Projeto |
+| Análise estática | `hadolint` sem avisos, com o `.hadolint.yaml` de referência da organização (`contributing/referencias/dockerfile/`), que desativa só a `DL3008` (versão fixa nos pacotes do `apt-get`), porque as imagens seguem os pacotes mais novos | Hadolint e Projeto |
 | Supressões | `# hadolint ignore=` é proibido; a causa raiz é corrigida | Projeto |
 
 ```bash

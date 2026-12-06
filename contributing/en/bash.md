@@ -72,7 +72,7 @@ shfmt -i 2 -ci -bn -d script.sh # Formatting
 
 ## 6. Configuration Files
 
-The reference files are in the `contributing/` folder of the `insper-riscv/.github` repository.
+The reference files are in the `contributing/referencias/bash/` folder of the `insper-riscv/.github` repository.
 
 | File | Tool | Content |
 | :--- | :--- | :--- |

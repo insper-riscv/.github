@@ -71,7 +71,7 @@ cargo deny check                           # Licenças e dependências proibidas
 
 ## 7. Arquivos de Configuração
 
-Os arquivos de referência estão na pasta `contributing/` do repositório `insper-riscv/.github`.
+Os arquivos de referência estão na pasta `contributing/referencias/rust/` do repositório `insper-riscv/.github`.
 
 | Arquivo | Ferramenta | Conteúdo |
 | :--- | :--- | :--- |

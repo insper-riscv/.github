@@ -30,19 +30,19 @@ These guides define the mandatory code rules per language for all repositories o
 
 ## 3. Configuration Files
 
-Each language has the default configuration file of the organization in the `contributing/` folder. A repository uses that file, and only keeps a copy of its own when it adds something that is its own.
+The default configuration file of each language is in `referencias/<language>/`, next to the guides (`pt-br/` and `en/`). A repository uses that file, and only keeps a copy of its own when it adds something that is its own. C and C++ share the `c-cpp/` folder, because they use the same `.clang-format` and the same `.clang-tidy`.
 
-| Language | Files |
+| Folder | Files |
 | :--- | :--- |
-| Python | `ruff.toml`, `pycodestyle.cfg`, `.pydocstyle`, `pylint.toml`, `pyrightconfig.json`, `pyrefly.toml`, `complexipy.toml` |
-| VHDL | `vsg.yaml`, `vsg-board.yaml` |
-| C and C++ | `.clang-format`, `.clang-tidy` |
-| Rust | `rustfmt.toml`, `clippy.toml` |
-| Bash | `.shellcheckrc`, `.editorconfig` |
-| Dockerfile | `.hadolint.yaml` |
-| Markdown | `markdown.yaml` |
-| Dart | `analysis_options.dart.yaml` |
-| Flutter | `analysis_options.yaml` |
+| `referencias/python/` | `ruff.toml`, `pycodestyle.cfg`, `.pydocstyle`, `pylint.toml`, `pyrightconfig.json`, `pyrefly.toml`, `complexipy.toml` |
+| `referencias/vhdl/` | `vsg.yaml`, `vsg-board.yaml` |
+| `referencias/c-cpp/` | `.clang-format`, `.clang-tidy` |
+| `referencias/rust/` | `rustfmt.toml`, `clippy.toml` |
+| `referencias/bash/` | `.shellcheckrc`, `.editorconfig` |
+| `referencias/dockerfile/` | `.hadolint.yaml` |
+| `referencias/markdown/` | `markdown.yaml` |
+| `referencias/dart/` | `analysis_options.yaml` |
+| `referencias/flutter/` | `analysis_options.yaml` |
 
 ---
 

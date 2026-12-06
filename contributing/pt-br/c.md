@@ -32,7 +32,7 @@ Este guia define as regras obrigatórias para todo código C dos repositórios d
 | Proibido | Aliases de `<stdint.h>` (como `u32`) e nomes que o POSIX reserva (como `LINE_MAX`) | Projeto |
 | Comentários | Em português; cada função, variável global, constante e macro recebe um comentário descritivo imediatamente acima da declaração | Projeto |
 
-A nomenclatura é conferida pelo `clang-tidy` (`readability-identifier-naming`), com o [arquivo de referência](../.clang-tidy) da organização copiado para a raiz de cada repositório como `.clang-tidy`.
+A nomenclatura é conferida pelo `clang-tidy` (`readability-identifier-naming`), com o [arquivo de referência](../referencias/c-cpp/.clang-tidy) da organização copiado para a raiz de cada repositório como `.clang-tidy`.
 
 ```bash
 uvx clang-tidy --warnings-as-errors='*' $(git ls-files '*.c') -- -std=gnu23   # Confere os nomes
@@ -53,7 +53,7 @@ O estilo de formatação é o do Google, na implementação do preset `Google` d
 | `#include` | Em grupos separados por linha em branco (cabeçalho relacionado, cabeçalhos de sistema, depois os do projeto), cada grupo em ordem alfabética, como o preset Google do `clang-format` ordena | Guia do Google |
 | Comentários | `//` ou `/* */`, com `//` preferido e um estilo só por arquivo | Guia do Google |
 
-O arquivo `.clang-format` na raiz de cada repositório tem este conteúdo, e o [arquivo de referência](../.clang-format) da organização é a fonte.
+O arquivo `.clang-format` na raiz de cada repositório tem este conteúdo, e o [arquivo de referência](../referencias/c-cpp/.clang-format) da organização é a fonte.
 
 ```yaml
 BasedOnStyle: Google

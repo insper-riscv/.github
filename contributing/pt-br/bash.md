@@ -72,7 +72,7 @@ shfmt -i 2 -ci -bn -d script.sh # Formatação
 
 ## 6. Arquivos de Configuração
 
-Os arquivos de referência estão na pasta `contributing/` do repositório `insper-riscv/.github`.
+Os arquivos de referência estão na pasta `contributing/referencias/bash/` do repositório `insper-riscv/.github`.
 
 | Arquivo | Ferramenta | Conteúdo |
 | :--- | :--- | :--- |
