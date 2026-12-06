@@ -88,9 +88,18 @@ end entity mux_2x1;
 
 | Regra | Especificação | Origem |
 | :--- | :--- | :--- |
-| Configuração | O `vsg.yaml` do módulo `vhdl_style` do Tools é a configuração única; toda regra desativada ou alterada tem a justificativa em comentário acima dela | Projeto |
+| Configuração | O `vsg.yaml` desta pasta é a configuração única, e o módulo `vhdl_style` do Tools o lê; toda regra desativada ou alterada tem a justificativa em comentário acima dela | Projeto |
 | Regras locais | Uma regra por arquivo, com o identificador `<grupo>_900` e a mensagem em português | Projeto |
 | Verificação | `riscv-tools check-vhdl-style` | Projeto |
+
+## 6. Arquivos de Configuração
+
+Os arquivos de referência estão na pasta `contributing/` do repositório `insper-riscv/.github`.
+
+| Arquivo | Para que serve | Como usar |
+| :--- | :--- | :--- |
+| `vsg.yaml` | Configuração única do VSG para todo código VHDL da organização | `vsg -c vsg.yaml` |
+| `vsg-board.yaml` | Camada por cima do `vsg.yaml` para os topos de placa, que desliga as regras de nome | `vsg -c vsg.yaml vsg-board.yaml` |
 
 ---
 
