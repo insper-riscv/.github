@@ -110,6 +110,20 @@ uv audit                             # Vulnerabilities in the dependencies
 uv run pytest                        # Test suite
 ```
 
+## 7. Configuration Files
+
+The reference files are in the `contributing/` folder of the `insper-riscv/.github` repository, and each repository only adds what is its own (paths and per-file exceptions).
+
+| File | Tool | How to use |
+| :--- | :--- | :--- |
+| `ruff.toml` | Ruff | `ruff check --config ruff.toml` and `ruff format --config ruff.toml` |
+| `pycodestyle.cfg` | pycodestyle | `pycodestyle --config=pycodestyle.cfg` |
+| `.pydocstyle` | pydocstyle | `pydocstyle --config=.pydocstyle` |
+| `pylint.toml` | Pylint | `pylint --rcfile=pylint.toml` |
+| `pyrightconfig.json` | Pyright | `pyright -p pyrightconfig.json` |
+| `pyrefly.toml` | Pyrefly | `pyrefly check --config pyrefly.toml` |
+| `complexipy.toml` | complexipy | `complexipy --config complexipy.toml` |
+
 ---
 
 Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../../LICENSE).
