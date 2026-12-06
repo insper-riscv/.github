@@ -70,6 +70,15 @@ shellcheck script.sh            # Static analysis
 shfmt -i 2 -ci -bn -d script.sh # Formatting
 ```
 
+## 6. Configuration Files
+
+The reference files are in the `contributing/` folder of the `insper-riscv/.github` repository.
+
+| File | Tool | Content |
+| :--- | :--- | :--- |
+| `.shellcheckrc` | ShellCheck | Every script is Bash |
+| `.editorconfig` | shfmt | Two spaces, indented `case` and operator at the start of the line, the same as `shfmt -i 2 -ci -bn` |
+
 ---
 
 Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../../LICENSE).

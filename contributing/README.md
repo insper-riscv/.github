@@ -28,6 +28,22 @@ Estes guias definem as regras obrigatórias de código por linguagem para todos 
 | Segredos | Nunca no código, em `.env` versionado, em camada de imagem ou na linha de comando |
 | Verificação | Toda alteração passa pelos comandos do guia da linguagem e pelos do `CONTRIBUTING.md` do repositório antes do pull request |
 
+## 3. Arquivos de Configuração
+
+Cada linguagem tem na pasta `contributing/` o arquivo de configuração padrão da organização. Um repositório usa esse arquivo, e só mantém uma cópia própria quando acrescenta algo que é dele.
+
+| Linguagem | Arquivos |
+| :--- | :--- |
+| Python | `ruff.toml`, `pycodestyle.cfg`, `.pydocstyle`, `pylint.toml`, `pyrightconfig.json`, `pyrefly.toml`, `complexipy.toml` |
+| VHDL | `vsg.yaml`, `vsg-board.yaml` |
+| C e C++ | `.clang-format`, `.clang-tidy` |
+| Rust | `rustfmt.toml`, `clippy.toml` |
+| Bash | `.shellcheckrc`, `.editorconfig` |
+| Dockerfile | `.hadolint.yaml` |
+| Markdown | `markdown.yaml` |
+| Dart | `analysis_options.dart.yaml` |
+| Flutter | `analysis_options.yaml` |
+
 ---
 
 Copyright 2026 Insper. Licenciado sob a [Apache License, Version 2.0](../LICENSE).

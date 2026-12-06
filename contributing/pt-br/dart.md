@@ -79,6 +79,14 @@ dart analyze --fatal-infos                    # Análise estática
 dart test                                     # Testes
 ```
 
+## 8. Arquivos de Configuração
+
+O arquivo de referência está na pasta `contributing/` do repositório `insper-riscv/.github`.
+
+| Arquivo | Conteúdo | Como usar |
+| :--- | :--- | :--- |
+| `analysis_options.dart.yaml` | `lints/recommended`, os três modos estritos e `page_width: 80` | Copiado para a raiz do pacote como `analysis_options.yaml` |
+
 ---
 
 Copyright 2026 Insper. Licenciado sob a [Apache License, Version 2.0](../../LICENSE).

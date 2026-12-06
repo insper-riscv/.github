@@ -69,6 +69,15 @@ cargo audit                                # Vulnerabilidades nas dependências
 cargo deny check                           # Licenças e dependências proibidas
 ```
 
+## 7. Arquivos de Configuração
+
+Os arquivos de referência estão na pasta `contributing/` do repositório `insper-riscv/.github`.
+
+| Arquivo | Ferramenta | Conteúdo |
+| :--- | :--- | :--- |
+| `rustfmt.toml` | rustfmt | Só a edição 2024, porque o estilo é o padrão |
+| `clippy.toml` | Clippy | Os limites padrão; o nível dos avisos vem de `-D warnings` |
+
 ---
 
 Copyright 2026 Insper. Licenciado sob a [Apache License, Version 2.0](../../LICENSE).

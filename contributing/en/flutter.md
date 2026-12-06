@@ -45,6 +45,14 @@ flutter test                                  # Tests
 docker run --rm -v "$PWD":/workspace ghcr.io/insper-riscv/ci-flutter:latest flutter test
 ```
 
+## 5. Configuration Files
+
+The reference file is in the `contributing/` folder of the `insper-riscv/.github` repository.
+
+| File | Content | How to use |
+| :--- | :--- | :--- |
+| `analysis_options.yaml` | `flutter_lints/flutter`, the three strict modes and `page_width: 80` | Copied to the root of the application |
+
 ---
 
 Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../../LICENSE).

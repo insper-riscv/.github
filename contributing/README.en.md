@@ -28,6 +28,22 @@ These guides define the mandatory code rules per language for all repositories o
 | Secrets | Never in code, in a versioned `.env`, in an image layer or on the command line |
 | Verification | Every change passes the commands of the language guide and those of the repository `CONTRIBUTING.md` before the pull request |
 
+## 3. Configuration Files
+
+Each language has the default configuration file of the organization in the `contributing/` folder. A repository uses that file, and only keeps a copy of its own when it adds something that is its own.
+
+| Language | Files |
+| :--- | :--- |
+| Python | `ruff.toml`, `pycodestyle.cfg`, `.pydocstyle`, `pylint.toml`, `pyrightconfig.json`, `pyrefly.toml`, `complexipy.toml` |
+| VHDL | `vsg.yaml`, `vsg-board.yaml` |
+| C and C++ | `.clang-format`, `.clang-tidy` |
+| Rust | `rustfmt.toml`, `clippy.toml` |
+| Bash | `.shellcheckrc`, `.editorconfig` |
+| Dockerfile | `.hadolint.yaml` |
+| Markdown | `markdown.yaml` |
+| Dart | `analysis_options.dart.yaml` |
+| Flutter | `analysis_options.yaml` |
+
 ---
 
 Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../LICENSE).
