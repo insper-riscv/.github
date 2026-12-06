@@ -69,6 +69,15 @@ cargo audit                                # Vulnerabilities in the dependencies
 cargo deny check                           # Licenses and forbidden dependencies
 ```
 
+## 7. Configuration Files
+
+The reference files are in the `contributing/` folder of the `insper-riscv/.github` repository.
+
+| File | Tool | Content |
+| :--- | :--- | :--- |
+| `rustfmt.toml` | rustfmt | Only the 2024 edition, because the style is the default |
+| `clippy.toml` | Clippy | The default limits; the level of the warnings comes from `-D warnings` |
+
 ---
 
 Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../../LICENSE).
