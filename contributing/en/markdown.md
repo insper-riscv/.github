@@ -66,6 +66,14 @@ Before the pull request, each changed `.md` goes through these checks.
 | Review | A sentence-by-sentence reread against the content rules of section 4, especially history, status, redundancy and internal names |
 | Tree | `riscv-tools --root . check-tree` checks that the mandatory files at the root exist |
 
+## 6. Configuration Files
+
+The reference file is in the `contributing/` folder of the `insper-riscv/.github` repository.
+
+| File | Content | How to use |
+| :--- | :--- | :--- |
+| `markdown.yaml` | The rules the Markdown verifier checks and the files it ignores | Read by `riscv-tools check-guides` |
+
 ---
 
 Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../../LICENSE).
