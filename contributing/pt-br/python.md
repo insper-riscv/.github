@@ -49,7 +49,7 @@ O `ruff` verifica a forma pelo PEP 257 e o conteúdo pela convenção NumPy (`co
 | Resumo | Primeira linha na mesma linha das aspas de abertura, no modo imperativo, terminada em ponto | PEP 257 |
 | Docstring de uma linha | Aspas de fechamento na mesma linha, sem linha em branco antes ou depois do texto | PEP 257 |
 | Docstring de várias linhas | Resumo, linha em branco, descrição detalhada; aspas de fechamento sozinhas na última linha | PEP 257 |
-| Classes | Docstring na classe e não no `__init__`; linha em branco após a docstring | NumPy e PEP 257 |
+| Classes | Docstring na classe e não no `__init__`; linha em branco após a docstring | NumPy |
 | Seções | `Parameters`, `Returns`, `Raises` e `Examples`, com o tipo repetindo a anotação | NumPy |
 | Idioma | Português | Projeto |
 
@@ -98,7 +98,7 @@ Toda alteração passa sem erros por estes comandos antes do pull request. O `CO
 uv run ruff check .                  # Análise estática e estilo
 uv run ruff format . --check         # Formatação
 uvx pycodestyle --max-line-length=79 --max-doc-length=72 --ignore=E203,W503 src tests  # PEP 8
-uvx pydocstyle --convention=pep257 src tests  # Docstrings PEP 257
+uvx pydocstyle --convention=numpy src tests  # Docstrings, convenção NumPy
 uv run pylint .                      # Nota mínima 10
 uv run pyright                       # Tipos em modo estrito
 uvx pyrefly check                    # Segundo verificador de tipos em modo estrito
