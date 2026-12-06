@@ -49,7 +49,7 @@ The code style comes from four PEPs (Python Enhancement Proposals) and one docst
 | Summary | First line on the same line as the opening quotes, in the imperative mood, ending with a period | PEP 257 |
 | One-line docstring | Closing quotes on the same line, with no blank line before or after the text | PEP 257 |
 | Multi-line docstring | Summary, blank line, detailed description; closing quotes alone on the last line | PEP 257 |
-| Classes | Docstring on the class and not on `__init__`; blank line after the docstring | NumPy and PEP 257 |
+| Classes | Docstring on the class and not on `__init__`; blank line after the docstring | NumPy |
 | Sections | `Parameters`, `Returns`, `Raises` and `Examples`, with the type repeating the annotation | NumPy |
 | Language | Portuguese | Project |
 
@@ -98,7 +98,7 @@ Every change passes these commands without errors before the pull request. The `
 uv run ruff check .                  # Static analysis and style
 uv run ruff format . --check         # Formatting
 uvx pycodestyle --max-line-length=79 --max-doc-length=72 --ignore=E203,W503 src tests  # PEP 8
-uvx pydocstyle --convention=pep257 src tests  # PEP 257 docstrings
+uvx pydocstyle --convention=numpy src tests  # Docstrings, NumPy convention
 uv run pylint .                      # Minimum score of 10
 uv run pyright                       # Strict type checking
 uvx pyrefly check                    # Second strict type checker
