@@ -51,7 +51,7 @@ Identifiers in English and comments in Portuguese.
 | Rule | Specification | Origin |
 | :--- | :--- | :--- |
 | Edition | `edition = "2024"` in `Cargo.toml`, with `rust-version` declared | Project |
-| Compiler | Version pinned in `rust-toolchain.toml` | Project |
+| Compiler | `stable` channel in `rust-toolchain.toml` (`channel = "stable"`), the same as the organization images; the version is not pinned | Project |
 | Warnings | `cargo clippy` with `-D warnings`; no warning is accepted | Clippy and Project |
 | `unsafe` | Forbidden by default (`#![forbid(unsafe_code)]`); where unavoidable, it lives in its own module, each block with a `// SAFETY:` comment that explains the invariant | Project |
 | `unwrap` and `expect` | Outside tests, failure is handled with `Result` and `?`; `expect` only where the condition is an invariant of the program, with the message saying which | Project |
