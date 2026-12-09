@@ -76,8 +76,8 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 
 | Quero | Leia |
 | :--- | :--- |
-| Entender o pipeline | [`docs/ARCHITECTURE.md` do Core](https://github.com/insper-riscv/Core/blob/main/docs/ARCHITECTURE.md) |
-| Acrescentar uma extensão da ISA, a interface de barramento e de memória | [`docs/contracts/` do Core](https://github.com/insper-riscv/Core/tree/main/docs/contracts) |
+| Entender o pipeline | [`docs/pt-br/pipeline/ARCHITECTURE.md` do Core](https://github.com/insper-riscv/Core/blob/main/docs/pt-br/pipeline/ARCHITECTURE.md) |
+| Acrescentar uma extensão da ISA, a interface de barramento e de memória | [`docs/pt-br/contracts/` do Core](https://github.com/insper-riscv/Core/tree/main/docs/pt-br/contracts) |
 | Ver as plataformas, o mapa de memória, o boot e como um programa roda na placa | [`docs/` do Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V/tree/main/docs) |
 | Escrever um teste e rodá-lo | [`docs/` do Tools](https://github.com/insper-riscv/Tools/tree/main/docs) e o [README do Tests](https://github.com/insper-riscv/Tests) |
 | Montar uma workstation e o runner do CI | [Infra](https://github.com/insper-riscv/Infra) |

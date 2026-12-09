@@ -76,8 +76,8 @@ Each group continued the work of the previous one; the most recent comes first.
 
 | I want to | Read |
 | :--- | :--- |
-| Understand the pipeline | [`docs/ARCHITECTURE.md` of Core](https://github.com/insper-riscv/Core/blob/main/docs/ARCHITECTURE.md) |
-| Add an ISA extension, the bus and memory interface | [`docs/contracts/` of Core](https://github.com/insper-riscv/Core/tree/main/docs/contracts) |
+| Understand the pipeline | [`docs/en/pipeline/ARCHITECTURE.md` of Core](https://github.com/insper-riscv/Core/blob/main/docs/en/pipeline/ARCHITECTURE.md) |
+| Add an ISA extension, the bus and memory interface | [`docs/en/contracts/` of Core](https://github.com/insper-riscv/Core/tree/main/docs/en/contracts) |
 | See the platforms, the memory map, the boot and how a program runs on the board | [`docs/` of Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V/tree/main/docs) |
 | Write a test and run it | [`docs/` of Tools](https://github.com/insper-riscv/Tools/tree/main/docs) and the [Tests README](https://github.com/insper-riscv/Tests) |
 | Set up a workstation and the CI runner | [Infra](https://github.com/insper-riscv/Infra) |
