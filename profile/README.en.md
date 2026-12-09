@@ -9,7 +9,7 @@ professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcors
 the Brazilian Ministry of Science, Technology and Innovation in Campinas, the client of the Capstone: in partnership with Insper, the
 goal is to develop a national processor and reduce Brazil's dependence on foreign semiconductor technology.
 
-The result is a 32-bit RISC-V SoC in VHDL, with a five-stage in-order pipeline core (RV32IM with Zicsr, Zicntr, Zihpm, Zifencei and Zicclsm, in profiles generated from a matrix), its memories and peripherals, the simulation and board platforms (DE0-CV and DE2-115), and the tools, tests and certification around them.
+The result is a 32-bit RISC-V SoC in VHDL. The core is a five-stage in-order pipeline that implements RV32IM with the Zicsr, Zicntr, Zihpm, Zifencei and Zicclsm extensions, in profiles generated from a matrix. Around it are the memories, the peripherals and the simulation and board platforms (DE0-CV and DE2-115), plus the tools, tests and certification that verify all of it.
 
 Each repository has one responsibility. **Start at [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V)**: it is the top of the project, pins a version of the hardware modules and runs everything together.
 
