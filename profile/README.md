@@ -9,7 +9,7 @@ professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcors
 Ministério da Ciência, Tecnologia e Inovação em Campinas, que é o cliente do Capstone: em parceria com o Insper, o objetivo é
 desenvolver um processador nacional e reduzir a dependência do Brasil de tecnologia de semicondutores estrangeira.
 
-O resultado é um SoC RISC-V de 32 bits em VHDL, com um núcleo de pipeline em ordem de cinco estágios (RV32IM com Zicsr, Zicntr, Zihpm, Zifencei e Zicclsm, em perfis gerados por uma matriz), as suas memórias e periféricos, as plataformas de simulação e de placa (DE0-CV e DE2-115), e as ferramentas, os testes e a certificação em volta.
+O resultado é um SoC RISC-V de 32 bits em VHDL, projetado para ser **modular**. O núcleo é um pipeline em ordem de cinco estágios, e ele, as memórias e os periféricos são módulos independentes, cada um no seu repositório, que o Insper-RISC-V combina em plataformas de simulação e de placa. As placas suportadas são a Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e a Arduino MKR Vidor 4000. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
 
 Cada repositório cuida de uma coisa. **Comece pelo [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V)**: ele é o topo do projeto, fixa uma versão dos módulos de hardware e roda tudo junto.
 
