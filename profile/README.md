@@ -2,7 +2,15 @@
 
 🌐 [Português](https://github.com/insper-riscv/.github/blob/main/profile/README.md) · [English](https://github.com/insper-riscv/.github/blob/main/profile/README.en.md)
 
-O Insper RISC-V é um SoC RISC-V de 32 bits em VHDL, **modular** e de código aberto, que serve de base para outras CPUs e SoCs. O núcleo é um pipeline em ordem de cinco estágios. O núcleo, as memórias e os periféricos são módulos independentes, cada um no seu repositório, e o Insper-RISC-V os combina em plataformas de simulação e de placa. As placas suportadas são a Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e a Arduino MKR Vidor 4000. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
+O Insper RISC-V é um SoC RISC-V de 32 bits em VHDL, **modular** e de código aberto, que serve de base para outras CPUs e SoCs. O núcleo é um pipeline em ordem de cinco estágios. O núcleo, as memórias e os periféricos são módulos independentes, cada um no seu repositório, e o Insper-RISC-V os combina em plataformas completas. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
+
+O mesmo código VHDL serve para três destinos.
+
+| Destino | O que existe hoje |
+| :--- | :--- |
+| FPGA | Intel Cyclone V, Cyclone IV E, MAX 10 e Cyclone 10 LP, nas placas Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e na Arduino MKR Vidor 4000. A DE0-Nano-SoC, a DE10-Nano e a MKR Vidor 4000 não foram validadas em hardware |
+| ASIC | Projeto sem biblioteca de processo, com ROM de máscara e SRAM como caixas-pretas e conferência estrutural da netlist. A síntese para um processo, o layout e a fabricação ficam com quem usa |
+| Simulação | GHDL e cocotb, sem placa |
 
 Para montar a sua, siga a [seção 1](#1-crie-a-sua-própria-cpu-ou-soc). O código do projeto é distribuído sob a Apache 2.0, que permite usar, modificar e vender, inclusive em produto fechado, com as condições da [seção 2](#2-licença-o-que-você-pode-e-o-que-precisa-fazer). Os componentes de terceiros têm licença própria.
 
