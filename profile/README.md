@@ -130,7 +130,11 @@ Esta tabela não substitui a sua conferência. Antes de distribuir, verifique a 
 A licença não dá direito de usar nomes ou marcas do Insper, do CTI Renato Archer ou dos autores, além de citar a origem do
 trabalho. **RISC-V é marca registrada da RISC-V International**, e a Apache 2.0 não a licencia. O uso do nome ou do logotipo em
 um produto final comercial segue as [regras de marca](https://riscv.org/about/risc-v-branding-guidelines/), que o permitem só
-a organizações membros. Os resultados de testes deste projeto não certificam o seu derivado.
+a organizações membros. Projetos acadêmicos e de pesquisa sem fim comercial podem usar os dois, seguindo as mesmas regras.
+Os resultados de testes deste projeto não certificam o seu derivado.
+
+O CTI Renato Archer é uma unidade do Ministério da Ciência, Tecnologia e Inovação, por meio do qual o Brasil é membro Premier
+da RISC-V International desde 2024. Essa filiação não se estende a quem usa este projeto.
 
 ## 3. Os repositórios
 
