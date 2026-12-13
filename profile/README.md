@@ -8,7 +8,7 @@ O mesmo código VHDL serve para três destinos.
 
 | Destino | O que existe hoje |
 | :--- | :--- |
-| FPGA | Intel Cyclone V, Cyclone IV E, MAX 10 e Cyclone 10 LP, nas placas Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e na Arduino MKR Vidor 4000. A DE0-Nano-SoC, a DE10-Nano e a MKR Vidor 4000 não foram validadas em hardware |
+| FPGA | Intel Cyclone V, Cyclone IV E, MAX 10 e Cyclone 10 LP, nas placas Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e na Arduino MKR Vidor 4000 |
 | ASIC | Projeto sem biblioteca de processo, com ROM de máscara e SRAM como caixas-pretas e conferência estrutural da netlist. A síntese para um processo, o layout e a fabricação ficam com quem usa |
 | Simulação | GHDL e cocotb, sem placa |
 

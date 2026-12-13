@@ -8,7 +8,7 @@ The same VHDL code serves three targets.
 
 | Target | What exists today |
 | :--- | :--- |
-| FPGA | Intel Cyclone V, Cyclone IV E, MAX 10 and Cyclone 10 LP, on the Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite and DE10-Nano boards and on the Arduino MKR Vidor 4000. The DE0-Nano-SoC, DE10-Nano and MKR Vidor 4000 have not been validated on hardware |
+| FPGA | Intel Cyclone V, Cyclone IV E, MAX 10 and Cyclone 10 LP, on the Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite and DE10-Nano boards and on the Arduino MKR Vidor 4000 |
 | ASIC | Project without a process library, with mask ROM and SRAM as black boxes and a structural check of the netlist. Synthesis for a process, layout and fabrication are up to the user |
 | Simulation | GHDL and cocotb, without a board |
 
