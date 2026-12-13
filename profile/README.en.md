@@ -2,7 +2,7 @@
 
 🌐 [Português](https://github.com/insper-riscv/.github/blob/main/profile/README.md) · [English](https://github.com/insper-riscv/.github/blob/main/profile/README.en.md)
 
-Insper RISC-V is a 32-bit RISC-V SoC in VHDL, **modular** and open source, that serves as a base for other CPUs and SoCs. The core is a five-stage in-order pipeline, and it, the memories and the peripherals are independent modules, each in its own repository, that Insper-RISC-V combines into simulation and board platforms. The supported boards are the Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite and DE10-Nano and the Arduino MKR Vidor 4000. Around the modules are the tools, tests and certification that verify all of it.
+Insper RISC-V is a 32-bit RISC-V SoC in VHDL, **modular** and open source, that serves as a base for other CPUs and SoCs. The core is a five-stage in-order pipeline. The core, the memories and the peripherals are independent modules, each in its own repository, and Insper-RISC-V combines them into simulation and board platforms. The supported boards are the Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite and DE10-Nano and the Arduino MKR Vidor 4000. Around the modules are the tools, tests and certification that verify all of it.
 
 To assemble yours, follow [section 1](#1-build-your-own-cpu-or-soc). The project code is distributed under Apache 2.0, which allows using, modifying and selling it, including in a closed product, under the conditions in [section 2](#2-license-what-you-can-do-and-what-you-must-do). Third-party components have their own licenses.
 
