@@ -2,9 +2,17 @@
 
 🌐 [Português](https://github.com/insper-riscv/.github/blob/main/profile/README.md) · [English](https://github.com/insper-riscv/.github/blob/main/profile/README.en.md)
 
-**Você pode criar a sua própria CPU ou SoC a partir destes repositórios**, inclusive em produto fechado ou vendido, seguindo a
-Apache 2.0 e as licenças dos componentes de terceiros. A [seção 1](#1-crie-a-sua-própria-cpu-ou-soc) mostra como e a
-[seção 2](#2-licença-o-que-você-pode-e-o-que-precisa-fazer) diz o que a licença permite e exige.
+O Insper RISC-V é um SoC RISC-V de 32 bits em VHDL, **modular** e de código aberto, que serve de base para outras CPUs e SoCs. O núcleo é um pipeline em ordem de cinco estágios. O núcleo, as memórias e os periféricos são módulos independentes, cada um no seu repositório, e o Insper-RISC-V os combina em plataformas completas. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
+
+O mesmo código VHDL serve para três destinos.
+
+| Destino | O que existe hoje |
+| :--- | :--- |
+| FPGA | Intel Cyclone V, Cyclone IV E, MAX 10 e Cyclone 10 LP, nas placas Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e na Arduino MKR Vidor 4000 |
+| ASIC | Projeto sem biblioteca de processo, com ROM de máscara e SRAM como caixas-pretas e conferência estrutural da netlist. A síntese para um processo, o layout e a fabricação ficam com quem usa |
+| Simulação | GHDL e cocotb, sem placa |
+
+Para montar a sua, siga a [seção 1](#1-crie-a-sua-própria-cpu-ou-soc). O código do projeto é distribuído sob a Apache 2.0, que permite usar, modificar e vender, inclusive em produto fechado, com as condições da [seção 2](#2-licença-o-que-você-pode-e-o-que-precisa-fazer). Os componentes de terceiros têm licença própria.
 
 **Projeto Capstone** dos cursos de Engenharia de Computação e Ciência da Computação do [Insper](https://www.insper.edu.br), liderado pelo
 professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcorsi),
@@ -12,8 +20,6 @@ professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcors
 [CTI Renato Archer](https://www.gov.br/cti/pt-br) (Centro de Tecnologia da Informação Renato Archer), instituição de pesquisa do
 Ministério da Ciência, Tecnologia e Inovação em Campinas, que é o cliente do Capstone: em parceria com o Insper, o objetivo é
 desenvolver um processador nacional e reduzir a dependência do Brasil de tecnologia de semicondutores estrangeira.
-
-O resultado é um SoC RISC-V de 32 bits em VHDL, projetado para ser **modular**. O núcleo é um pipeline em ordem de cinco estágios, e ele, as memórias e os periféricos são módulos independentes, cada um no seu repositório, que o Insper-RISC-V combina em plataformas de simulação e de placa. As placas suportadas são a Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e a Arduino MKR Vidor 4000. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
 
 Cada repositório cuida de uma coisa. **Comece pelo [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V)**: ele é o topo do projeto, fixa uma versão dos módulos de hardware e roda tudo junto.
 
@@ -38,9 +44,6 @@ o mapa de memória e, num projeto de placa, o topo em VHDL e o projeto do Quartu
 | Memórias e caches | Tipo, endereço e tamanho de cada memória e o tamanho das caches |
 | Periféricos | Os que o alvo e a placa oferecem, entre os do [Peripherals](https://github.com/insper-riscv/Peripherals) |
 | Placa | DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite, DE10-Nano ou Arduino MKR Vidor 4000 |
-
-Os pacotes da DE0-Nano-SoC, da DE10-Nano e da MKR Vidor 4000 não foram validados em hardware. A
-[tabela de placas](https://github.com/insper-riscv/Insper-RISC-V/blob/main/docs/pt-br/boards/placas.md) traz os dados de cada uma.
 
 ### 1.2. Pelo terminal
 
@@ -127,7 +130,11 @@ Esta tabela não substitui a sua conferência. Antes de distribuir, verifique a 
 A licença não dá direito de usar nomes ou marcas do Insper, do CTI Renato Archer ou dos autores, além de citar a origem do
 trabalho. **RISC-V é marca registrada da RISC-V International**, e a Apache 2.0 não a licencia. O uso do nome ou do logotipo em
 um produto final comercial segue as [regras de marca](https://riscv.org/about/risc-v-branding-guidelines/), que o permitem só
-a organizações membros. Os resultados de testes deste projeto não certificam o seu derivado.
+a organizações membros. Projetos acadêmicos e de pesquisa sem fim comercial podem usar os dois, seguindo as mesmas regras.
+Os resultados de testes deste projeto não certificam o seu derivado.
+
+O CTI Renato Archer é uma unidade do Ministério da Ciência, Tecnologia e Inovação, por meio do qual o Brasil é membro Premier
+da RISC-V International desde 2024. Essa filiação não se estende a quem usa este projeto.
 
 ## 3. Os repositórios
 
@@ -162,7 +169,7 @@ a organizações membros. Os resultados de testes deste projeto não certificam 
 
 ### 3.4. Como se ligam
 
-```
+```text
 Common-Components ◄─ Core ◄─ Memory
 Common-Components ◄─ Peripherals
 Common-Components, Core, Memory, Peripherals ◄─ Platform ◄─ Insper-RISC-V ◄─ Tests, Certification, DOOM, FreeRTOS, VSCode
@@ -178,9 +185,9 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 | 2026.2 | [Artur Alvares Cruz](https://github.com/arturacruz), [Breno Schneider Salles de Oliveira](https://github.com/brnoschsaloli), [Lucas Hix](https://github.com/Peng1104) | A divisão do projeto em repositórios com uma responsabilidade cada, o Tools, a infraestrutura de testes e de CI, a simulação do topo da placa e a certificação | os repositórios desta página |
 | 2026.1 | [Henrique Rocha Bomfim](https://github.com/HenriqueRBomfim), [Pedro Carvalho Ribeiro Neto](https://github.com/Ribs2004), [Luiz Felipe Borelli Durand](https://github.com/LuizDurand), [Luka Siqueira Ferreira de Figueiredo](https://github.com/lukafig) | O pipeline de 5 estágios com a extensão M, os testes e os KPIs | [Core](https://github.com/insper-riscv/Core) e [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) |
 | 2025.2 | [Ilana Chaia Finger](https://github.com/ilacftemp), [Leonardo Merlin Paloschi](https://github.com/leonardopaloschi), [Lucas Fernando De Souza Lima](https://github.com/lucasouzamil), [Pedro Pereira Cecilio Ventura](https://github.com/pedropcventura) | o L2IP (um RV32I), a infraestrutura de desenvolvimento e a de testes, de onde saíram o Infra, o Tools e o Tests | [Infra](https://github.com/insper-riscv/Infra), [Tools](https://github.com/insper-riscv/Tools) e [Tests](https://github.com/insper-riscv/Tests) em sua forma atual |
-| 2025.1 | [Pedro Paulo Moreno Camargo](https://github.com/PedroPauloMorenoCamargo), [Pedro Balbo Portella](https://github.com/Vacbo), [Pedro Cliquet do Amaral](https://github.com/pcliquet) e [Caio Bertolani Travain](https://github.com/caiotravain) | o SoC e os periféricos | `old-riscv-SoC` e `old-FOSS-peripherals` (seção 6) |
+| 2025.1 | [Pedro Paulo Moreno Camargo](https://github.com/PedroPauloMorenoCamargo), [Pedro Balbo Portella](https://github.com/Vacbo), [Pedro Cliquet do Amaral](https://github.com/pcliquet) e [Caio Bertolani Travain](https://github.com/caiotravain) | o SoC e os periféricos | `old-riscv-SoC` e `old-FOSS-peripherals` |
 | 2024.2 | [Eduardo Schneider Monteiro de Barros](https://github.com/Eduardosmb), [Rodrigo Anciães Patelli](https://github.com/RodrigoAnciaes), Victor Luis Gama de Assis e [Arthur Martins de Souza Barreto](https://github.com/Arthur-Barreto) | o estudo "Exploring RISC-V CPU for Aerospace Applications": controle de um motor BLDC (algoritmos Six-Step e FOC) sobre o RISC-V de código aberto NEORV32, para levantar os requisitos de hardware de um CPU aeroespacial | [relatório final](https://pfe.insper.edu.br/arquivos/cti_renato_archer/projeto230/alineaqa/RELATRIO_FINAL.pdf) |
-| 2024.1 | [Luciano Felix](https://github.com/FelixLuciano), [Tiago Vitorino Seixas](https://github.com/TiagoSeixas2103), [Giancarlo Vanoni Ruggiero](https://github.com/gianvr) | o primeiro core e a documentação | `old-core` e `old-docs` (seção 6) |
+| 2024.1 | [Luciano Felix](https://github.com/FelixLuciano), [Tiago Vitorino Seixas](https://github.com/TiagoSeixas2103), [Giancarlo Vanoni Ruggiero](https://github.com/gianvr) | o primeiro core e a documentação | `old-core` e `old-docs` |
 
 ## 5. Onde está cada coisa
 
@@ -192,10 +199,6 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 | Escrever um teste e rodá-lo | [`docs/` do Tools](https://github.com/insper-riscv/Tools/tree/main/docs) e o [README do Tests](https://github.com/insper-riscv/Tests) |
 | Montar uma workstation e o runner do CI | [Infra](https://github.com/insper-riscv/Infra) |
 | Contribuir, com as regras por linguagem (Python, VHDL, C, C++, Rust, Bash, Dockerfile, Markdown, Dart e Flutter) | [guias de contribuição](https://github.com/insper-riscv/.github/tree/main/contributing) |
-
-## 6. Repositórios anteriores
-
-`old-core`, `old-docs`, `old-FOSS-peripherals`, `old-riscv-SoC` e `development-infrastructure` estão arquivados. Eles são anteriores à estrutura acima e não fazem parte dela.
 
 ---
 
