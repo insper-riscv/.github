@@ -46,9 +46,6 @@ Quartus project.
 | Peripherals | The ones the target and the board offer, among those of [Peripherals](https://github.com/insper-riscv/Peripherals) |
 | Board | DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite, DE10-Nano or Arduino MKR Vidor 4000 |
 
-The DE0-Nano-SoC, DE10-Nano and MKR Vidor 4000 packages have not been validated in hardware. The
-[board table](https://github.com/insper-riscv/Insper-RISC-V/blob/main/docs/en/boards/placas.md) gives the data of each one.
-
 ### 1.2. From the terminal
 
 1. With Docker installed, create the project in the current folder.

@@ -45,9 +45,6 @@ o mapa de memória e, num projeto de placa, o topo em VHDL e o projeto do Quartu
 | Periféricos | Os que o alvo e a placa oferecem, entre os do [Peripherals](https://github.com/insper-riscv/Peripherals) |
 | Placa | DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite, DE10-Nano ou Arduino MKR Vidor 4000 |
 
-Os pacotes da DE0-Nano-SoC, da DE10-Nano e da MKR Vidor 4000 não foram validados em hardware. A
-[tabela de placas](https://github.com/insper-riscv/Insper-RISC-V/blob/main/docs/pt-br/boards/placas.md) traz os dados de cada uma.
-
 ### 1.2. Pelo terminal
 
 1. Com o Docker instalado, crie o projeto na pasta atual.
