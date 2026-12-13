@@ -2,9 +2,9 @@
 
 🌐 [Português](https://github.com/insper-riscv/.github/blob/main/profile/README.md) · [English](https://github.com/insper-riscv/.github/blob/main/profile/README.en.md)
 
-**Você pode criar a sua própria CPU ou SoC a partir destes repositórios**, inclusive em produto fechado ou vendido, seguindo a
-Apache 2.0 e as licenças dos componentes de terceiros. A [seção 1](#1-crie-a-sua-própria-cpu-ou-soc) mostra como e a
-[seção 2](#2-licença-o-que-você-pode-e-o-que-precisa-fazer) diz o que a licença permite e exige.
+O Insper RISC-V é um SoC RISC-V de 32 bits em VHDL, **modular** e de código aberto, que serve de base para outras CPUs e SoCs. O núcleo é um pipeline em ordem de cinco estágios, e ele, as memórias e os periféricos são módulos independentes, cada um no seu repositório, que o Insper-RISC-V combina em plataformas de simulação e de placa. As placas suportadas são a Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e a Arduino MKR Vidor 4000. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
+
+Para montar a sua, siga a [seção 1](#1-crie-a-sua-própria-cpu-ou-soc). O código do projeto é distribuído sob a Apache 2.0, que permite usar, modificar e vender, inclusive em produto fechado, com as condições da [seção 2](#2-licença-o-que-você-pode-e-o-que-precisa-fazer). Os componentes de terceiros têm licença própria.
 
 **Projeto Capstone** dos cursos de Engenharia de Computação e Ciência da Computação do [Insper](https://www.insper.edu.br), liderado pelo
 professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcorsi),
@@ -12,8 +12,6 @@ professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcors
 [CTI Renato Archer](https://www.gov.br/cti/pt-br) (Centro de Tecnologia da Informação Renato Archer), instituição de pesquisa do
 Ministério da Ciência, Tecnologia e Inovação em Campinas, que é o cliente do Capstone: em parceria com o Insper, o objetivo é
 desenvolver um processador nacional e reduzir a dependência do Brasil de tecnologia de semicondutores estrangeira.
-
-O resultado é um SoC RISC-V de 32 bits em VHDL, projetado para ser **modular**. O núcleo é um pipeline em ordem de cinco estágios, e ele, as memórias e os periféricos são módulos independentes, cada um no seu repositório, que o Insper-RISC-V combina em plataformas de simulação e de placa. As placas suportadas são a Terasic DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite e DE10-Nano e a Arduino MKR Vidor 4000. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
 
 Cada repositório cuida de uma coisa. **Comece pelo [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V)**: ele é o topo do projeto, fixa uma versão dos módulos de hardware e roda tudo junto.
 
@@ -162,7 +160,7 @@ a organizações membros. Os resultados de testes deste projeto não certificam 
 
 ### 3.4. Como se ligam
 
-```
+```text
 Common-Components ◄─ Core ◄─ Memory
 Common-Components ◄─ Peripherals
 Common-Components, Core, Memory, Peripherals ◄─ Platform ◄─ Insper-RISC-V ◄─ Tests, Certification, DOOM, FreeRTOS, VSCode
