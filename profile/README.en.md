@@ -2,6 +2,10 @@
 
 🌐 [Português](https://github.com/insper-riscv/.github/blob/main/profile/README.md) · [English](https://github.com/insper-riscv/.github/blob/main/profile/README.en.md)
 
+**You can build your own CPU or SoC from these repositories**, including in a closed or commercial product, as long as you follow
+Apache 2.0 and the licenses of the third-party components. [Section 1](#1-build-your-own-cpu-or-soc) shows how and
+[section 2](#2-license-what-you-can-do-and-what-you-must-do) says what the license permits and requires.
+
 **Capstone project** of the Computer Engineering and Computer Science programs at [Insper](https://www.insper.edu.br), led by
 professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcorsi),
 [rafael.corsi@insper.edu.br](mailto:rafael.corsi@insper.edu.br)), built by a new group of students each semester. The project is funded by
@@ -19,20 +23,127 @@ cd Insper-RISC-V
 make all        # paths, integration check, tests and formal proofs
 ```
 
-## 1. The repositories
+## 1. Build your own CPU or SoC
 
-### 1.1. Hardware
+A project of yours starts from the [Platform](https://github.com/insper-riscv/Platform) base and the Common-Components, Core,
+Memory and Peripherals modules. The choices live in a `platform.yaml` file, from which
+[`riscv-tools`](https://github.com/insper-riscv/Tools) generates the memory map and, in a board project, the VHDL top and the
+Quartus project.
+
+### 1.1. What you choose
+
+| Choice | Options |
+| :--- | :--- |
+| Target | FPGA board, simulation (GHDL and cocotb) or ASIC without a process library, with a structural check of the netlist |
+| Core | RV32I (32 registers) or RV32E (16 registers) base and the extensions, described in [Core](https://github.com/insper-riscv/Core) |
+| Memories and caches | Type, address and size of each memory and the size of the caches |
+| Peripherals | The ones the target and the board offer, among those of [Peripherals](https://github.com/insper-riscv/Peripherals) |
+| Board | DE0-CV, DE0-Nano, DE0-Nano-SoC, DE2-115, DE10-Lite, DE10-Nano or Arduino MKR Vidor 4000 |
+
+The DE0-Nano-SoC, DE10-Nano and MKR Vidor 4000 packages have not been validated in hardware. The
+[board table](https://github.com/insper-riscv/Insper-RISC-V/blob/main/docs/en/boards/placas.md) gives the data of each one.
+
+### 1.2. From the terminal
+
+1. With Docker installed, create the project in the current folder.
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/w/.home -v "$PWD":/w -w /w \
+  ghcr.io/insper-riscv/dev_tools:latest \
+  riscv-tools new-project --new "My Project" --board de0-cv --peripherals clint,plic,ledr --lang en
+```
+
+2. With Quartus installed on the computer (the default is version 25.1std in `/opt/altera_lite`), check the environment and build.
+   The `rt` script, created with the project, runs `riscv-tools` inside the image.
+
+```bash
+cd my-project
+./rt project doctor
+./rt project build
+./rt project help --lang en
+```
+
+3. The last command explains how to write a program, compile it and load it on the board. To change the hardware, edit
+   `hardware/src/<family>/<name>/platform.yaml`.
+
+Without a board, use `--target simulation` or `--target asic` instead of `--board` and `--peripherals`. These targets have no
+board to build for, and the next steps, printed at the end of the creation, run `riscv-tools` in the same image.
+
+### 1.3. From the application
+
+[PlatformApp](https://github.com/insper-riscv/PlatformApp), for Linux with Docker, creates and edits the same project through a
+graphical interface, which is in Portuguese.
+
+### 1.4. Beyond the ready options
+
+| I want to | Read |
+| :--- | :--- |
+| Add an extension or an instruction of my own | [Core contracts](https://github.com/insper-riscv/Core/tree/main/docs/en/contracts) |
+| Take the project to a new board | [How to add a board](https://github.com/insper-riscv/Insper-RISC-V/blob/main/docs/en/guide/adicionar-placa.md) |
+| Program in C, C++ or Rust | [Platform SDK](https://github.com/insper-riscv/Platform/tree/main/sdk) |
+
+## 2. License: what you can do and what you must do
+
+The code of the repositories is distributed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0),
+with the exceptions of section 2.3. This section is a summary, and the text that applies is the `LICENSE` of each repository.
+
+### 2.1. What you can do
+
+| Permission | Reach |
+| :--- | :--- |
+| Use and modify | For any purpose, commercial included, without royalties |
+| Distribute and sell | The original or your derivative, as source code, bitstream, netlist, chip or compiled program |
+| Close the derivative | Your modifications may have other terms, and the license does not require publishing their code |
+| Patents | Each contributor licenses their patents that their contribution, alone or combined with the work, necessarily infringes |
+
+The patent license ends for anyone who files a lawsuit alleging that the licensed work infringes a patent.
+
+### 2.2. What you must do when distributing
+
+1. Give a copy of the Apache 2.0 license to whoever receives it.
+2. Mark prominently each file you modified.
+3. Keep, in the source of your derivative, the copyright, patent, trademark and attribution notices of the original.
+4. Reproduce the content of the `NOTICE` file, when the part you use has one.
+5. Comply with the license of each third-party component that goes along (section 2.3).
+
+The code is provided **without warranty** and contributors are not liable for damages, under sections 7 and 8 of the license.
+
+### 2.3. What is not Apache 2.0
+
+| Component | Where it enters | License and effect |
+| :--- | :--- | :--- |
+| Arduino MKR Vidor 4000 board data | [Platform](https://github.com/insper-riscv/Platform/blob/main/boards/mkr-vidor-4000/README.en.md) | GPL version 3, which applies to this data in a project generated for the board |
+| OpenCores `uart2bus` UART | [Peripherals](https://github.com/insper-riscv/Peripherals/tree/main/src/UART/serial/vendor/opencores_uart2bus), in the pin UART | 2-clause BSD, which requires its notice also along with what is distributed in binary form |
+| DOOM engine (`doomgeneric`) and the patches over it | [DOOM](https://github.com/insper-riscv/DOOM) | GPL version 2 or later, which reaches the compiled game; FatFs, downloaded at build time, and the WADs have their own license |
+| FreeRTOS kernel | [FreeRTOS](https://github.com/insper-riscv/FreeRTOS) | MIT |
+| Accellera IP-XACT schemas | [Tools](https://github.com/insper-riscv/Tools) | Apache 2.0 with a `NOTICE` of its own |
+| Instruction images and reference card in `docs/` | [Core](https://github.com/insper-riscv/Core/tree/main/docs/instructions) | Reference material that may have other owners; check the origin before redistributing |
+| Intel (Altera) Quartus, IP and primitives | FPGA synthesis and files generated by Quartus | Intel license, which as a rule limits use to Intel devices |
+| GCC, picolibc and the other tools of the images | [Infra](https://github.com/insper-riscv/Infra) and the programs you compile | Each with its own license; check those of the libraries linked into your program |
+
+This table does not replace your own check. Before distributing, verify the license of everything that goes into your product.
+
+### 2.4. Names and trademarks
+
+The license does not grant the right to use names or trademarks of Insper, of CTI Renato Archer or of the authors, beyond stating
+the origin of the work. **RISC-V is a registered trademark of RISC-V International**, and Apache 2.0 does not license it. Using the
+name or the logo on a commercial end product follows the [branding rules](https://riscv.org/about/risc-v-branding-guidelines/),
+which allow it only to member organizations. The test results of this project do not certify your derivative.
+
+## 3. The repositories
+
+### 3.1. Hardware
 
 | Repository | Responsibility | Depends on |
 | :--- | :--- | :--- |
 | [Common-Components](https://github.com/insper-riscv/Common-Components) | Reusable VHDL blocks (flip-flop, registers, decoders, buffers and utility functions) | Nothing |
 | [Core](https://github.com/insper-riscv/Core) | The RV32 processor in VHDL-2008, with a five-stage pipeline and configurable extensions, organized by ISA extension | Common-Components |
-| [Memory](https://github.com/insper-riscv/Memory) | ROM, RAM, SDRAM controller, caches and AXI4 bridges | Common-Components |
+| [Memory](https://github.com/insper-riscv/Memory) | ROM, RAM, SDRAM controller, caches and AXI4 bridges | Core |
 | [Peripherals](https://github.com/insper-riscv/Peripherals) | Memory-mapped GPIO, TIMER, UART, UART over JTAG and seven-segment display | Common-Components |
 | [Platform](https://github.com/insper-riscv/Platform) | The common base of a project: the SoC, the interconnect, the boot, the board packages and the modular simulation top | Common-Components, Core, Memory, Peripherals |
 | [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) | The top: connects the five modules above in the simulation and board platforms and keeps the Quartus project, the runtime, the memory map and the joint continuous integration | The five above |
 
-### 1.2. Tools, tests and certification
+### 3.2. Tools, tests and certification
 
 | Repository | Responsibility | Depends on |
 | :--- | :--- | :--- |
@@ -41,7 +152,7 @@ make all        # paths, integration check, tests and formal proofs
 | [Tests](https://github.com/insper-riscv/Tests) | The test programs (`asm/`, `c/`), the goldens and the flows that run them in simulation and on the board | Insper-RISC-V, Tools |
 | [Certification](https://github.com/insper-riscv/Certification) | The official [riscv-arch-test](https://github.com/riscv/riscv-arch-test) suite (ACT4) against the core, in simulation | Insper-RISC-V, Tools |
 
-### 1.3. Applications
+### 3.3. Applications
 
 | Repository | Responsibility | Depends on |
 | :--- | :--- | :--- |
@@ -50,15 +161,16 @@ make all        # paths, integration check, tests and formal proofs
 | [FreeRTOS](https://github.com/insper-riscv/FreeRTOS) | A FreeRTOS port for the SoC, with a two-task program and a software timer | Insper-RISC-V |
 | [VSCode](https://github.com/insper-riscv/VSCode) | VS Code extension and installation guide for programming in C and Rust on the processor over the FPGA | Insper-RISC-V |
 
-### 1.4. How they connect
+### 3.4. How they connect
 
 ```
-Common-Components ◄─ Core, Memory, Peripherals
+Common-Components ◄─ Core ◄─ Memory
+Common-Components ◄─ Peripherals
 Common-Components, Core, Memory, Peripherals ◄─ Platform ◄─ Insper-RISC-V ◄─ Tests, Certification, DOOM, FreeRTOS, VSCode
 Infra (CI images) ◄─ Tools (riscv-tools) ◄─ the continuous integration of every repository
 ```
 
-## 2. The groups
+## 4. The groups
 
 Each group continued the work of the previous one; the most recent comes first.
 
@@ -67,11 +179,11 @@ Each group continued the work of the previous one; the most recent comes first.
 | 2026.2 | [Artur Alvares Cruz](https://github.com/arturacruz), [Breno Schneider Salles de Oliveira](https://github.com/brnoschsaloli), [Lucas Hix](https://github.com/Peng1104) | Splitting the project into repositories with one responsibility each, Tools, the test and CI infrastructure, the simulation of the board top and the certification | the repositories on this page |
 | 2026.1 | [Henrique Rocha Bomfim](https://github.com/HenriqueRBomfim), [Pedro Carvalho Ribeiro Neto](https://github.com/Ribs2004), [Luiz Felipe Borelli Durand](https://github.com/LuizDurand), [Luka Siqueira Ferreira de Figueiredo](https://github.com/lukafig) | The 5-stage pipeline with the M extension, the tests and the KPIs | [Core](https://github.com/insper-riscv/Core) and [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) |
 | 2025.2 | [Ilana Chaia Finger](https://github.com/ilacftemp), [Leonardo Merlin Paloschi](https://github.com/leonardopaloschi), [Lucas Fernando De Souza Lima](https://github.com/lucasouzamil), [Pedro Pereira Cecilio Ventura](https://github.com/pedropcventura) | the L2IP (an RV32I), the development and test infrastructure, from which Infra, Tools and Tests came | [Infra](https://github.com/insper-riscv/Infra), [Tools](https://github.com/insper-riscv/Tools) and [Tests](https://github.com/insper-riscv/Tests) in their current form |
-| 2025.1 | [Pedro Paulo Moreno Camargo](https://github.com/PedroPauloMorenoCamargo), [Pedro Balbo Portella](https://github.com/Vacbo), [Pedro Cliquet do Amaral](https://github.com/pcliquet) and [Caio Bertolani Travain](https://github.com/caiotravain) | the SoC and the peripherals | `old-riscv-SoC` and `old-FOSS-peripherals` (section 4) |
+| 2025.1 | [Pedro Paulo Moreno Camargo](https://github.com/PedroPauloMorenoCamargo), [Pedro Balbo Portella](https://github.com/Vacbo), [Pedro Cliquet do Amaral](https://github.com/pcliquet) and [Caio Bertolani Travain](https://github.com/caiotravain) | the SoC and the peripherals | `old-riscv-SoC` and `old-FOSS-peripherals` (section 6) |
 | 2024.2 | [Eduardo Schneider Monteiro de Barros](https://github.com/Eduardosmb), [Rodrigo Anciães Patelli](https://github.com/RodrigoAnciaes), Victor Luis Gama de Assis and [Arthur Martins de Souza Barreto](https://github.com/Arthur-Barreto) | the study "Exploring RISC-V CPU for Aerospace Applications": control of a BLDC motor (Six-Step and FOC algorithms) on the open-source RISC-V NEORV32, to survey the hardware requirements of an aerospace CPU | [final report](https://pfe.insper.edu.br/arquivos/cti_renato_archer/projeto230/alineaqa/RELATRIO_FINAL.pdf) |
-| 2024.1 | [Luciano Felix](https://github.com/FelixLuciano), [Tiago Vitorino Seixas](https://github.com/TiagoSeixas2103), [Giancarlo Vanoni Ruggiero](https://github.com/gianvr) | the first core and the documentation | `old-core` and `old-docs` (section 4) |
+| 2024.1 | [Luciano Felix](https://github.com/FelixLuciano), [Tiago Vitorino Seixas](https://github.com/TiagoSeixas2103), [Giancarlo Vanoni Ruggiero](https://github.com/gianvr) | the first core and the documentation | `old-core` and `old-docs` (section 6) |
 
-## 3. Where to find things
+## 5. Where to find things
 
 | I want to | Read |
 | :--- | :--- |
@@ -82,10 +194,10 @@ Each group continued the work of the previous one; the most recent comes first.
 | Set up a workstation and the CI runner | [Infra](https://github.com/insper-riscv/Infra) |
 | Contribute, with the rules per language (Python, VHDL, C, C++, Rust, Bash, Dockerfile, Markdown, Dart and Flutter) | [contribution guides](https://github.com/insper-riscv/.github/tree/main/contributing) |
 
-## 4. Earlier repositories
+## 6. Earlier repositories
 
 `old-core`, `old-docs`, `old-FOSS-peripherals`, `old-riscv-SoC` and `development-infrastructure` are archived. They predate the structure above and are not part of it.
 
 ---
 
-Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](https://github.com/insper-riscv/.github/blob/main/LICENSE).
+Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../LICENSE).
