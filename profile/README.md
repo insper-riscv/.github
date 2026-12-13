@@ -185,9 +185,9 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 | 2026.2 | [Artur Alvares Cruz](https://github.com/arturacruz), [Breno Schneider Salles de Oliveira](https://github.com/brnoschsaloli), [Lucas Hix](https://github.com/Peng1104) | A divisão do projeto em repositórios com uma responsabilidade cada, o Tools, a infraestrutura de testes e de CI, a simulação do topo da placa e a certificação | os repositórios desta página |
 | 2026.1 | [Henrique Rocha Bomfim](https://github.com/HenriqueRBomfim), [Pedro Carvalho Ribeiro Neto](https://github.com/Ribs2004), [Luiz Felipe Borelli Durand](https://github.com/LuizDurand), [Luka Siqueira Ferreira de Figueiredo](https://github.com/lukafig) | O pipeline de 5 estágios com a extensão M, os testes e os KPIs | [Core](https://github.com/insper-riscv/Core) e [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) |
 | 2025.2 | [Ilana Chaia Finger](https://github.com/ilacftemp), [Leonardo Merlin Paloschi](https://github.com/leonardopaloschi), [Lucas Fernando De Souza Lima](https://github.com/lucasouzamil), [Pedro Pereira Cecilio Ventura](https://github.com/pedropcventura) | o L2IP (um RV32I), a infraestrutura de desenvolvimento e a de testes, de onde saíram o Infra, o Tools e o Tests | [Infra](https://github.com/insper-riscv/Infra), [Tools](https://github.com/insper-riscv/Tools) e [Tests](https://github.com/insper-riscv/Tests) em sua forma atual |
-| 2025.1 | [Pedro Paulo Moreno Camargo](https://github.com/PedroPauloMorenoCamargo), [Pedro Balbo Portella](https://github.com/Vacbo), [Pedro Cliquet do Amaral](https://github.com/pcliquet) e [Caio Bertolani Travain](https://github.com/caiotravain) | o SoC e os periféricos | `old-riscv-SoC` e `old-FOSS-peripherals` (seção 6) |
+| 2025.1 | [Pedro Paulo Moreno Camargo](https://github.com/PedroPauloMorenoCamargo), [Pedro Balbo Portella](https://github.com/Vacbo), [Pedro Cliquet do Amaral](https://github.com/pcliquet) e [Caio Bertolani Travain](https://github.com/caiotravain) | o SoC e os periféricos | `old-riscv-SoC` e `old-FOSS-peripherals` |
 | 2024.2 | [Eduardo Schneider Monteiro de Barros](https://github.com/Eduardosmb), [Rodrigo Anciães Patelli](https://github.com/RodrigoAnciaes), Victor Luis Gama de Assis e [Arthur Martins de Souza Barreto](https://github.com/Arthur-Barreto) | o estudo "Exploring RISC-V CPU for Aerospace Applications": controle de um motor BLDC (algoritmos Six-Step e FOC) sobre o RISC-V de código aberto NEORV32, para levantar os requisitos de hardware de um CPU aeroespacial | [relatório final](https://pfe.insper.edu.br/arquivos/cti_renato_archer/projeto230/alineaqa/RELATRIO_FINAL.pdf) |
-| 2024.1 | [Luciano Felix](https://github.com/FelixLuciano), [Tiago Vitorino Seixas](https://github.com/TiagoSeixas2103), [Giancarlo Vanoni Ruggiero](https://github.com/gianvr) | o primeiro core e a documentação | `old-core` e `old-docs` (seção 6) |
+| 2024.1 | [Luciano Felix](https://github.com/FelixLuciano), [Tiago Vitorino Seixas](https://github.com/TiagoSeixas2103), [Giancarlo Vanoni Ruggiero](https://github.com/gianvr) | o primeiro core e a documentação | `old-core` e `old-docs` |
 
 ## 5. Onde está cada coisa
 
@@ -199,10 +199,6 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 | Escrever um teste e rodá-lo | [`docs/` do Tools](https://github.com/insper-riscv/Tools/tree/main/docs) e o [README do Tests](https://github.com/insper-riscv/Tests) |
 | Montar uma workstation e o runner do CI | [Infra](https://github.com/insper-riscv/Infra) |
 | Contribuir, com as regras por linguagem (Python, VHDL, C, C++, Rust, Bash, Dockerfile, Markdown, Dart e Flutter) | [guias de contribuição](https://github.com/insper-riscv/.github/tree/main/contributing) |
-
-## 6. Repositórios anteriores
-
-`old-core`, `old-docs`, `old-FOSS-peripherals`, `old-riscv-SoC` e `development-infrastructure` estão arquivados. Eles são anteriores à estrutura acima e não fazem parte dela.
 
 ---
 
