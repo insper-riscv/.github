@@ -88,4 +88,4 @@ Each group continued the work of the previous one; the most recent comes first.
 
 ---
 
-Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](../LICENSE).
+Copyright 2026 Insper. Licensed under the [Apache License, Version 2.0](https://github.com/insper-riscv/.github/blob/main/LICENSE).

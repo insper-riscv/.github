@@ -88,4 +88,4 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 
 ---
 
-Copyright 2026 Insper. Licenciado sob a [Apache License, Version 2.0](../LICENSE).
+Copyright 2026 Insper. Licenciado sob a [Apache License, Version 2.0](https://github.com/insper-riscv/.github/blob/main/LICENSE).
