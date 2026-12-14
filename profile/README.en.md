@@ -145,7 +145,7 @@ member of RISC-V International since 2024. That membership does not extend to th
 | :--- | :--- | :--- |
 | [Common-Components](https://github.com/insper-riscv/Common-Components) | Reusable VHDL blocks (flip-flop, registers, decoders, buffers and utility functions) | Nothing |
 | [Core](https://github.com/insper-riscv/Core) | The RV32 processor in VHDL-2008, with a five-stage pipeline and configurable extensions, organized by ISA extension | Common-Components |
-| [Memory](https://github.com/insper-riscv/Memory) | ROM, RAM, SDRAM controller, caches and AXI4 bridges | Core |
+| [Memory](https://github.com/insper-riscv/Memory) | Instruction and data memories, SDRAM controller, caches and AXI4 bridges | Core |
 | [Peripherals](https://github.com/insper-riscv/Peripherals) | Memory-mapped GPIO, TIMER, UART, UART over JTAG and seven-segment display | Common-Components |
 | [Platform](https://github.com/insper-riscv/Platform) | The common base of a project: the SoC, the interconnect, the boot, the board packages and the modular simulation top | Common-Components, Core, Memory, Peripherals |
 | [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) | The top: connects the five modules above in the simulation and board platforms and keeps the Quartus project, the runtime, the memory map and the joint continuous integration | The five above |
