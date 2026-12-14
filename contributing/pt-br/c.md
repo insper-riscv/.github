@@ -78,14 +78,14 @@ uvx clang-format -i $(git ls-files '*.c' '*.h')                   # Aplica
 | Acesso desalinhado | Indefinido em C; um teste que mede o acesso desalinhado usa instrução explícita (`lw`, `sw`) em `__asm__ volatile`, nunca ponteiro |
 | Deslocamentos | Contagem negativa ou maior ou igual à largura é indefinida; o `>>` de valor negativo só aparece em teste que mede a instrução `sra`, com comentário que cite a cláusula; os demais deslocamentos usam operando sem sinal |
 | Alias e tipo efetivo | Só os tipos caractere acessam qualquer objeto; leituras de meia palavra sobre dado escrito como palavra passam por instrução explícita (`lh`, `lhu`, `sh`) |
-| Escrita em objeto `const` | Indefinida; o teste que precisa escrever na FLASH usa instrução explícita e lê de volta por ponteiro `volatile` |
+| Escrita em objeto `const` | Indefinida; o teste que precisa escrever na memória de instruções usa instrução explícita e lê de volta por ponteiro `volatile` |
 | Ponteiro para função | A conversão passa por `uintptr_t`; a conversão direta de ponteiro para objeto em ponteiro para função não é definida |
 | Subtração de ponteiros | Só entre elementos do mesmo vetor; o tamanho de um bloco vem de uma constante, não da diferença de dois símbolos |
 | `alignas` e `static_assert` | Todo deslocamento de estrutura que o assembly lê por posição fixa tem um `static_assert` com `offsetof` |
 
 ## 5. Extensões do Compilador
 
-O `-std=gnu23` permite as extensões do GCC, e a norma continua sendo a primeira escolha. Uma extensão só entra quando a norma não tem equivalente, com um comentário que diga o motivo. O `__asm__` fica restrito a instruções que o C não expressa (leitura de CSR, `fence.i`, `lh`, `lhu`, `sh`, `lw` e `sw` que o teste mede) e à rotina de atualização da FLASH. Os atributos `[[gnu::...]]` e os `__builtin_*` seguem a mesma regra; para o fim de caminho inalcançável, usa-se `unreachable()` de `<stddef.h>`.
+O `-std=gnu23` permite as extensões do GCC, e a norma continua sendo a primeira escolha. Uma extensão só entra quando a norma não tem equivalente, com um comentário que diga o motivo. O `__asm__` fica restrito a instruções que o C não expressa (leitura de CSR, `fence.i`, `lh`, `lhu`, `sh`, `lw` e `sw` que o teste mede) e à rotina de atualização da memória de instruções. Os atributos `[[gnu::...]]` e os `__builtin_*` seguem a mesma regra; para o fim de caminho inalcançável, usa-se `unreachable()` de `<stddef.h>`.
 
 A norma de referência é a [ISO/IEC 9899:2024](https://www.iso.org/standard/82075.html). Em trabalhos acadêmicos, cite-a com a entrada BibTeX abaixo.
 

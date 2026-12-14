@@ -78,14 +78,14 @@ uvx clang-format -i $(git ls-files '*.c' '*.h')                   # Apply
 | Misaligned access | Undefined in C; a test that measures misaligned access uses an explicit instruction (`lw`, `sw`) in `__asm__ volatile`, never a pointer |
 | Shifts | A negative count, or one greater than or equal to the width, is undefined; `>>` of a negative value only appears in a test that measures the `sra` instruction, with a comment citing the clause; the other shifts use an unsigned operand |
 | Aliasing and effective type | Only character types access any object; half-word reads over data written as a word go through an explicit instruction (`lh`, `lhu`, `sh`) |
-| Writing to a `const` object | Undefined; a test that needs to write to the FLASH uses an explicit instruction and reads back through a `volatile` pointer |
+| Writing to a `const` object | Undefined; a test that needs to write to the instruction memory uses an explicit instruction and reads back through a `volatile` pointer |
 | Function pointer | The conversion goes through `uintptr_t`; direct conversion of an object pointer to a function pointer is not defined |
 | Pointer subtraction | Only between elements of the same array; the size of a block comes from a constant, not from the difference of two symbols |
 | `alignas` and `static_assert` | Every structure offset that the assembly reads at a fixed position has a `static_assert` with `offsetof` |
 
 ## 5. Compiler Extensions
 
-`-std=gnu23` allows the GCC extensions, and the standard remains the first choice. An extension only enters when the standard has no equivalent, with a comment stating the reason. `__asm__` is restricted to instructions that C does not express (CSR read, `fence.i`, and the `lh`, `lhu`, `sh`, `lw` and `sw` that the test measures) and to the FLASH update routine. The `[[gnu::...]]` attributes and the `__builtin_*` functions follow the same rule; for the unreachable end of a path, `unreachable()` from `<stddef.h>` is used.
+`-std=gnu23` allows the GCC extensions, and the standard remains the first choice. An extension only enters when the standard has no equivalent, with a comment stating the reason. `__asm__` is restricted to instructions that C does not express (CSR read, `fence.i`, and the `lh`, `lhu`, `sh`, `lw` and `sw` that the test measures) and to the instruction memory update routine. The `[[gnu::...]]` attributes and the `__builtin_*` functions follow the same rule; for the unreachable end of a path, `unreachable()` from `<stddef.h>` is used.
 
 The reference standard is [ISO/IEC 9899:2024](https://www.iso.org/standard/82075.html). In academic work, cite it with the BibTeX entry below.
 
