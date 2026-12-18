@@ -52,7 +52,7 @@ o mapa de memória e, num projeto de placa, o topo em VHDL e o projeto do Quartu
 ```bash
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/w/.home -v "$PWD":/w -w /w \
   ghcr.io/insper-riscv/dev_tools:latest \
-  riscv-tools new-project --new "Meu Projeto" --board de0-cv --peripherals clint,plic,ledr
+  riscv-tools new-project --new "Meu Projeto" --board de0-cv --peripherals clint,plic,leds
 ```
 
 2. Com o Quartus instalado no computador (o padrão é a versão 25.1std em `/opt/altera_lite`), confira o ambiente e compile. O

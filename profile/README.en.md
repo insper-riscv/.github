@@ -53,7 +53,7 @@ Quartus project.
 ```bash
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/w/.home -v "$PWD":/w -w /w \
   ghcr.io/insper-riscv/dev_tools:latest \
-  riscv-tools new-project --new "My Project" --board de0-cv --peripherals clint,plic,ledr --lang en
+  riscv-tools new-project --new "My Project" --board de0-cv --peripherals clint,plic,leds --lang en
 ```
 
 2. With Quartus installed on the computer (the default is version 25.1std in `/opt/altera_lite`), check the environment and build.
