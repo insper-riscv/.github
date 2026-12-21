@@ -2,7 +2,7 @@
 
 🌐 [Português](https://github.com/insper-riscv/.github/blob/main/profile/README.md) · [English](https://github.com/insper-riscv/.github/blob/main/profile/README.en.md)
 
-O Insper RISC-V é um SoC RISC-V de 32 bits em VHDL, **modular** e de código aberto, que serve de base para outras CPUs e SoCs. O núcleo é um pipeline em ordem de cinco estágios. O núcleo, as memórias e os periféricos são módulos independentes, cada um no seu repositório, e o Insper-RISC-V os combina em plataformas completas. Em volta dos módulos ficam as ferramentas, os testes e a certificação que verificam tudo isso.
+O Insper RISC-V é um SoC RISC-V de 32 bits em VHDL, **modular** e de código aberto, que serve de base para outras CPUs e SoCs. O núcleo é um pipeline em ordem de cinco estágios. O núcleo, as memórias e os periféricos são módulos independentes, cada um no seu repositório, e a [Platform](https://github.com/insper-riscv/Platform) os combina num SoC. Em volta dos módulos ficam as ferramentas, os testes, a certificação e os benchmarks que verificam e medem tudo isso.
 
 O mesmo código VHDL serve para três destinos.
 
@@ -21,7 +21,7 @@ professor **Rafael Corsi Ferrão** ([@rafaelcorsi](https://github.com/rafaelcors
 Ministério da Ciência, Tecnologia e Inovação em Campinas, que é o cliente do Capstone: em parceria com o Insper, o objetivo é
 desenvolver um processador nacional e reduzir a dependência do Brasil de tecnologia de semicondutores estrangeira.
 
-Cada repositório cuida de uma coisa. **Comece pelo [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V)**: ele é o topo do projeto, fixa uma versão dos módulos de hardware e roda tudo junto.
+Cada repositório cuida de uma coisa. **Comece pelo [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V)**: é o repositório central, com os exemplos das placas, o DOOM, o FreeRTOS, a calibração e os testes de integração sobre o SoC da Platform, que ele fixa como submódulo.
 
 ```bash
 git clone --recurse-submodules https://github.com/insper-riscv/Insper-RISC-V.git
@@ -142,21 +142,22 @@ da RISC-V International desde 2024. Essa filiação não se estende a quem usa e
 
 | Repositório | Responsabilidade | Depende de |
 | :--- | :--- | :--- |
-| [Common-Components](https://github.com/insper-riscv/Common-Components) | Blocos VHDL reutilizáveis (flip-flop, registradores, decodificadores, buffers e funções utilitárias) | Nada |
+| [Common-Components](https://github.com/insper-riscv/Common-Components) | Blocos VHDL reutilizáveis (somador, contador, registradores, decodificador, sincronizador e buffer de três estados) e os pacotes de configuração e de funções | Nada |
 | [Core](https://github.com/insper-riscv/Core) | O processador RV32 em VHDL-2008, com um pipeline de cinco estágios e extensões configuráveis, organizado por extensão da ISA | Common-Components |
-| [Memory](https://github.com/insper-riscv/Memory) | Memórias de instruções e de dados, controlador de SDRAM, caches e pontes AXI4 | Core |
-| [Peripherals](https://github.com/insper-riscv/Peripherals) | GPIO, TIMER, UART, UART sobre JTAG e display de sete segmentos, mapeados em memória | Common-Components |
-| [Platform](https://github.com/insper-riscv/Platform) | A base comum de um projeto: o SoC, o interconector, o boot, os pacotes de placa e o topo de simulação modular | Common-Components, Core, Memory, Peripherals |
-| [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) | O topo: liga os cinco módulos acima nas plataformas de simulação e de placa e guarda o projeto do Quartus, o runtime, o mapa de memória e a integração contínua conjunta | Os cinco anteriores |
+| [Memory](https://github.com/insper-riscv/Memory) | Memórias de instruções e de dados, memória de boot, controlador de SDRAM, caches e pontes AXI4 | Common-Components |
+| [Peripherals](https://github.com/insper-riscv/Peripherals) | Periféricos mapeados em memória para tempo, interrupções, entrada e saída, comunicação, armazenamento, vídeo, áudio, sensores e depuração | Common-Components |
+| [Platform](https://github.com/insper-riscv/Platform) | A base de um projeto, com o SoC, o interconector, o boot, os pacotes de placa, as plataformas de teste, o topo de simulação, o runtime e o SDK em C, C++ e Rust | Common-Components, Core, Memory, Peripherals |
+| [Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V) | O repositório central, com os exemplos das placas, o DOOM, o FreeRTOS, a calibração, os testes de integração e as provas formais do interconector externo | Platform |
 
 ### 3.2. Ferramentas, testes e certificação
 
 | Repositório | Responsabilidade | Depende de |
 | :--- | :--- | :--- |
-| [Infra](https://github.com/insper-riscv/Infra) | As imagens Docker de CI e de desenvolvimento (GHDL, Yosys, GCC RISC-V com picolibc, Spike, Sail, Rust, GTKWave e `uv`) e os guias da workstation e dos runners | Nada |
-| [Tools](https://github.com/insper-riscv/Tools) | `riscv-tools`: compila, simula, executa na placa, certifica e verifica os repositórios contra os guias da organização | Infra, ao executar |
-| [Tests](https://github.com/insper-riscv/Tests) | Os programas de teste (`asm/`, `c/`), os goldens e os fluxos que os executam em simulação e na placa | Insper-RISC-V, Tools |
+| [Infra](https://github.com/insper-riscv/Infra) | As imagens Docker de CI e de desenvolvimento (`ci-vhdl`, `ci-elf`, `ci-act4`, `dev_tools` e `ci-flutter`) e os guias da workstation e dos runners | Nada |
+| [Tools](https://github.com/insper-riscv/Tools) | `riscv-tools`, que cria projetos, compila, simula, executa na placa, certifica e verifica os repositórios contra os guias da organização | Infra, ao executar |
+| [Tests](https://github.com/insper-riscv/Tests) | Os programas de teste em C e assembly e os fluxos que os executam em simulação e na placa | Insper-RISC-V, FreeRTOS, Tools |
 | [Certification](https://github.com/insper-riscv/Certification) | A suíte oficial [riscv-arch-test](https://github.com/riscv/riscv-arch-test) (ACT4) contra o núcleo, em simulação | Insper-RISC-V, Tools |
+| [Benchmarks](https://github.com/insper-riscv/Benchmarks) | Medição de desempenho do núcleo em simulação de RTL, com o [Embench IoT](https://github.com/embench/embench-iot) em cada perfil | Platform, Tools |
 
 ### 3.3. Aplicações
 
@@ -164,15 +165,16 @@ da RISC-V International desde 2024. Essa filiação não se estende a quem usa e
 | :--- | :--- | :--- |
 | [PlatformApp](https://github.com/insper-riscv/PlatformApp) | Aplicativo Flutter para Linux que cria e edita projetos; quem gera e confere os arquivos é o `riscv-tools` | Tools, na imagem `dev_tools` |
 | [DOOM](https://github.com/insper-riscv/DOOM) | Porta do DOOM para o processador, com vídeo VGA e teclado PS/2 na DE0-CV | Insper-RISC-V |
-| [FreeRTOS](https://github.com/insper-riscv/FreeRTOS) | Porte do FreeRTOS para o SoC, com um programa de duas tarefas e um temporizador de software | Insper-RISC-V |
-| [VSCode](https://github.com/insper-riscv/VSCode) | Extensão do VS Code e guia de instalação para programar em C e Rust no processador sobre a FPGA | Insper-RISC-V |
+| [FreeRTOS](https://github.com/insper-riscv/FreeRTOS) | Porte do FreeRTOS para o SoC, com threads em C, C++ e Rust | Kernel do FreeRTOS, como submódulo |
+| [VSCode](https://github.com/insper-riscv/VSCode) | Extensão do VS Code que compila, simula, depura e roda na FPGA programas em C, C++ e Rust | Platform, Tools |
 
 ### 3.4. Como se ligam
 
 ```text
-Common-Components ◄─ Core ◄─ Memory
-Common-Components ◄─ Peripherals
-Common-Components, Core, Memory, Peripherals ◄─ Platform ◄─ Insper-RISC-V ◄─ Tests, Certification, DOOM, FreeRTOS, VSCode
+Common-Components ◄─ Core, Memory, Peripherals
+Common-Components, Core, Memory, Peripherals ◄─ Platform ◄─ Insper-RISC-V ◄─ Tests, Certification, DOOM
+Platform ◄─ Benchmarks, VSCode
+FreeRTOS ◄─ Tests
 Infra (imagens de CI) ◄─ Tools (riscv-tools) ◄─ a integração contínua de todos os repositórios
 ```
 
@@ -197,6 +199,7 @@ Cada grupo continuou o trabalho do anterior; o mais recente está primeiro.
 | Acrescentar uma extensão da ISA, a interface de barramento e de memória | [`docs/pt-br/contracts/` do Core](https://github.com/insper-riscv/Core/tree/main/docs/pt-br/contracts) |
 | Ver as plataformas, o mapa de memória, o boot e como um programa roda na placa | [`docs/` do Insper-RISC-V](https://github.com/insper-riscv/Insper-RISC-V/tree/main/docs) |
 | Escrever um teste e rodá-lo | [`docs/` do Tools](https://github.com/insper-riscv/Tools/tree/main/docs) e o [README do Tests](https://github.com/insper-riscv/Tests) |
+| Saber para onde o projeto vai | [Roadmap](https://github.com/insper-riscv/Roadmap) |
 | Montar uma workstation e o runner do CI | [Infra](https://github.com/insper-riscv/Infra) |
 | Contribuir, com as regras por linguagem (Python, VHDL, C, C++, Rust, Bash, Dockerfile, Markdown, Dart e Flutter) | [guias de contribuição](https://github.com/insper-riscv/.github/tree/main/contributing) |
 
