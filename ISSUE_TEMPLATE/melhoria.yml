@@ -1,0 +1,16 @@
+name: Melhoria
+description: Nova funcionalidade ou mudança de comportamento
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema a resolver
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+    validations:
+      required: true

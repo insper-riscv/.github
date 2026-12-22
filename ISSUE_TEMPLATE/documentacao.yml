@@ -1,0 +1,16 @@
+name: Documentação
+description: Texto errado, faltando ou desatualizado
+labels: [documentation]
+body:
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo ou página
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado ou falta
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: Bug
+description: Algo funciona diferente do documentado
+labels: [bug]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que acontece
+      description: Comportamento observado e comportamento esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir
+      description: Comandos, versão do repositório e imagem usada.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Saída ou log
+      render: shell
